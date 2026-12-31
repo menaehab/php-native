@@ -3,6 +3,7 @@ ob_start();
 
 $database_info = include __DIR__ . '/../config/database.php';
 
+$connect = null;
 try {
 
     $connect = mysqli_connect(
@@ -33,4 +34,4 @@ session_start([
 require_once __DIR__ . '/../routes/web.php';
 include __DIR__ . "/../includes/exception_error.php";
 
-mysqli_close($connect);
+    mysqli_close($connect);
